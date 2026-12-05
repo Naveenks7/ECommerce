@@ -1,0 +1,9 @@
+
+### Create an order
+POST http://localhost:5240/orders
+Content-Type: application/json
+
+{
+  "productId": 2,
+  "quantity": 3
+}

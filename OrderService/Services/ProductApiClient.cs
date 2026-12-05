@@ -1,4 +1,5 @@
 
+using System.Net;
 using System.Net.Http.Json;
 using OrderService.Models;
 
@@ -15,7 +16,15 @@ public class ProductApiClient
 
     public async Task<Product?> GetProductAsync(int id)
     {
-        return await _httpClient.GetFromJsonAsync<Product>(
-            $"products/{id}");
+        var response = await _httpClient.GetAsync($"products/{id}");
+
+        if (response.StatusCode == HttpStatusCode.NotFound)
+        {
+            return null;
+        }
+
+        response.EnsureSuccessStatusCode();
+
+        return await response.Content.ReadFromJsonAsync<Product>();
     }
 }
